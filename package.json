@@ -1,0 +1,11 @@
+{
+  "name": "projeto_clinica",
+  "version": "1.0.0",
+  "description": "Root package file to run the subproject commands",
+  "scripts": {
+    "dev": "cd meu-projeto-clinica && npm run dev",
+    "build": "cd meu-projeto-clinica && npm run build",
+    "start": "cd meu-projeto-clinica && npm run dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
