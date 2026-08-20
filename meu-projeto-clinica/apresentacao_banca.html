@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Apresentação TG - PsicoClin</title>
+    
+    <!-- CSS do Reveal.js via CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    
+    <!-- Tema do Reveal.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/simple.min.css" id="theme">
+    
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: #4C1D95; /* Roxo escuro para combinar com a identidade visual do projeto */
+            text-transform: none;
+        }
+        .reveal .slide-number {
+            font-size: 24px;
+            color: #000;
+        }
+        .reveal ul {
+            font-size: 32px;
+            line-height: 1.5;
+        }
+        .highlight-text {
+            color: #6D28D9;
+            font-weight: bold;
+        }
+        .code-box {
+            background-color: #F8FAFC;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            font-family: monospace;
+            font-size: 28px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- CAPA -->
+            <section data-background-color="#F5F3FF">
+                <h1 style="font-size: 2.2em;">Sistema PsicoClin</h1>
+                <h3>Gestão para Clínica de Psicologia</h3>
+                <br>
+                <p style="font-size: 24px;">Trabalho de Graduação (TG)<br>Engenharia de Software e Orientação a Objetos</p>
+                <br>
+                <p style="font-size: 20px; color: #555;">(Pressione <span class="highlight-text">ESPAÇO</span> ou <span class="highlight-text">→</span> para avançar)</p>
+            </section>
+
+            <!-- SLIDE 1 -->
+            <section>
+                <h2>1. Introdução & Contextualização</h2>
+                <ul>
+                    <li>Dificuldades de gerenciar horários e prontuários no modelo tradicional (em papel).</li>
+                    <li>Necessidade de um sistema <span class="highlight-text">digital, rápido e seguro</span>.</li>
+                    <li>Foco primordial na organização da rotina clínica e na garantia do <span class="highlight-text">sigilo ético profissional</span>.</li>
+                </ul>
+            </section>
+
+            <!-- SLIDE 2 -->
+            <section>
+                <h2>2. Engenharia de Requisitos</h2>
+                <p style="text-align: left; font-size: 28px;">Divisão do escopo em 3 Módulos de Gestão (CRUDs Completos):</p>
+                <ul>
+                    <li><span class="highlight-text">CRUD 1:</span> Gestão de Pacientes</li>
+                    <li><span class="highlight-text">CRUD 2:</span> Gestão de Psicólogos (com validação de CRP)</li>
+                    <li><span class="highlight-text">CRUD 3:</span> Gestão e Agendamento de Sessões</li>
+                </ul>
+                <br>
+                <p style="text-align: left; font-size: 28px;"><strong>Requisitos Não Funcionais Críticos:</strong></p>
+                <ul>
+                    <li>Adequação à LGPD (Proteção de Dados Sensíveis).</li>
+                    <li>Regras de Negócio: Bloqueio de duplicidade de horários.</li>
+                </ul>
+            </section>
+
+            <!-- SLIDE 3 -->
+            <section>
+                <h2>3. Arquitetura de Software e POO</h2>
+                <p style="text-align: left; font-size: 28px;">Aplicação direta dos 4 pilares da Orientação a Objetos em TypeScript:</p>
+                <ul>
+                    <li><strong>Abstração:</strong> Classe base <code>Person</code>.</li>
+                    <li><strong>Herança:</strong> Classes <code>Patient</code> e <code>Doctor</code> herdando de <code>Person</code>.</li>
+                    <li><strong>Polimorfismo:</strong> Sobrescrita do método <code>getRole()</code>.</li>
+                    <li><strong>Associação:</strong> A classe <code>Appointment</code> (Sessão) vinculando as instâncias de Paciente e Psicólogo.</li>
+                </ul>
+            </section>
+
+            <!-- SLIDE 4 -->
+            <section data-background-color="#F8FAFC">
+                <h2>4. Demonstração Prática</h2>
+                <p style="color: #6D28D9; font-style: italic;">(Ao Vivo no Sistema)</p>
+                <ol style="font-size: 32px; line-height: 1.8;">
+                    <li>Cadastrar e Editar um <strong>Paciente</strong>.</li>
+                    <li>Cadastrar um <strong>Psicólogo</strong> (inserindo o CRP).</li>
+                    <li>Fazer o <strong>Agendamento da Consulta</strong> vinculando os dois, demonstrando o bloqueio de choque de horários.</li>
+                </ol>
+            </section>
+
+            <!-- SLIDE 5 -->
+            <section>
+                <h2>5. Conclusão & Trabalhos Futuros</h2>
+                <ul>
+                    <li><span class="highlight-text">Metas Atingidas:</span> Sistema funcional, responsivo e que garante a integridade e privacidade dos dados.</li>
+                    <li><span class="highlight-text">Qualidade do Código:</span> Forte desacoplamento e regras de negócio bem definidas via classes.</li>
+                    <li><span class="highlight-text">Expansões Futuras:</span>
+                        <ul>
+                            <li style="font-size: 28px;">Integração para confirmação automática de sessões via WhatsApp.</li>
+                            <li style="font-size: 28px;">Geração de relatórios financeiros mensais.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- FINAL -->
+            <section data-background-color="#4C1D95">
+                <h1 style="color: #FFFFFF;">Obrigado!</h1>
+                <p style="color: #F5F3FF; font-size: 32px;">Demonstração do Sistema PsicoClin</p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Scripts do Reveal.js via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        // Inicialização do Reveal.js
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true, // Permite navegação na URL (ex: #/2)
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+            slideNumber: 'c/t' // Mostra slide atual / total (ex: 1/7)
+        });
+    </script>
+</body>
+</html>
