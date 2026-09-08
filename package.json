@@ -1,11 +1,12 @@
-{
+﻿{
   "name": "projeto_clinica",
-  "version": "1.0.0",
-  "description": "Root package file to run the subproject commands",
+  "version": "2.0.0",
+  "description": "Root package file para executar front-end e back-end do PsicoClin",
   "scripts": {
     "dev": "cd meu-projeto-clinica && npm run dev",
+    "backend:install": "cd backend && npm install",
+    "backend:dev": "cd backend && npm run dev",
     "build": "cd meu-projeto-clinica && npm run build",
-    "start": "cd meu-projeto-clinica && npm run dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "cd meu-projeto-clinica && npm run dev"
   }
 }

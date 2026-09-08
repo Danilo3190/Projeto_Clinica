@@ -1,0 +1,304 @@
+<svg content="&lt;mxfile host=&quot;app.diagrams.net&quot; modified=&quot;2026-09-03T23:20:00.000Z&quot; agent=&quot;5.0&quot; version=&quot;21.0.0&quot; type=&quot;device&quot;&gt;
+  &lt;diagram id=&quot;mer_clinica&quot; name=&quot;Diagrama Conceitual MER&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1200&quot; pageHeight=&quot;800&quot; math=&quot;0&quot; shadow=&quot;1&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+        
+        &lt;!-- Banner Titulo --&gt;
+        &lt;mxCell id=&quot;title&quot; value=&quot;&amp;lt;b&amp;gt;DIAGRAMA CONCEITUAL (MER) — SISTEMA PSICOCLIN&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size: 12px;&amp;quot;&amp;gt;Modelo Entidade-Relacionamento com Entidades, Atributos e Cardinalidades&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#38bdf8;fontSize=15;align=center;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;40&quot; y=&quot;30&quot; width=&quot;1120&quot; height=&quot;60&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ENTIDADE: PACIENTE --&gt;
+        &lt;mxCell id=&quot;ent_paciente&quot; value=&quot;&amp;lt;b&amp;gt;PACIENTE&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;● id_paciente (PK)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;○ nome&amp;lt;br&amp;gt;○ cpf (único)&amp;lt;br&amp;gt;○ data_nascimento&amp;lt;br&amp;gt;○ email / telefone&amp;lt;br&amp;gt;○ queixa_principal&amp;lt;br&amp;gt;○ ativo (status)&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#2563eb;fontColor=#ffffff;strokeColor=#1d4ed8;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;60&quot; y=&quot;140&quot; width=&quot;220&quot; height=&quot;190&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ENTIDADE: SESSAO_CONSULTA --&gt;
+        &lt;mxCell id=&quot;ent_sessao&quot; value=&quot;&amp;lt;b&amp;gt;SESSAO_CONSULTA&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;● id_sessao (PK)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;○ data_hora&amp;lt;br&amp;gt;○ modalidade (Pres/Rem)&amp;lt;br&amp;gt;○ status (Agend/Concl)&amp;lt;br&amp;gt;○ notas_iniciais&amp;lt;br&amp;gt;○ notas_evolucao&amp;lt;br&amp;gt;○ motivo_cancelamento&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#7c3aed;fontColor=#ffffff;strokeColor=#6d28d9;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;500&quot; y=&quot;140&quot; width=&quot;230&quot; height=&quot;190&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ENTIDADE: PSICOLOGO --&gt;
+        &lt;mxCell id=&quot;ent_psicologo&quot; value=&quot;&amp;lt;b&amp;gt;PSICOLOGO&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;● id_psicologo (PK)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;○ nome&amp;lt;br&amp;gt;○ crp (registro único)&amp;lt;br&amp;gt;○ email / telefone&amp;lt;br&amp;gt;○ abordagem_teorica&amp;lt;br&amp;gt;○ ativo (status)&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0d9488;fontColor=#ffffff;strokeColor=#0f766e;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;930&quot; y=&quot;140&quot; width=&quot;220&quot; height=&quot;190&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- ENTIDADE: PRONTUARIO / EVOLUCAO --&gt;
+        &lt;mxCell id=&quot;ent_prontuario&quot; value=&quot;&amp;lt;b&amp;gt;PRONTUARIO / EVOLUCAO&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;● id_historico (PK)&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;○ data_registro&amp;lt;br&amp;gt;○ anotacao_evolucao&amp;lt;br&amp;gt;○ tipo_registro&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d97706;fontColor=#ffffff;strokeColor=#b45309;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;60&quot; y=&quot;470&quot; width=&quot;220&quot; height=&quot;150&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- RELACIONAMENTO 1: AGENDA / REALIZA --&gt;
+        &lt;mxCell id=&quot;rel_realiza&quot; value=&quot;&amp;lt;b&amp;gt;AGENDA /&amp;lt;br&amp;gt;REALIZA&amp;lt;/b&amp;gt;&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;strokeWidth=2;fontColor=#1e293b;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;345&quot; y=&quot;200&quot; width=&quot;100&quot; height=&quot;70&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Paciente -&gt; Realiza --&gt;
+        &lt;mxCell id=&quot;edge_pac_realiza&quot; value=&quot;&amp;lt;b&amp;gt;(1, N)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ent_paciente&quot; target=&quot;rel_realiza&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Realiza -&gt; Sessao --&gt;
+        &lt;mxCell id=&quot;edge_realiza_sessao&quot; value=&quot;&amp;lt;b&amp;gt;(1, 1)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;rel_realiza&quot; target=&quot;ent_sessao&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- RELACIONAMENTO 2: CONDUZ --&gt;
+        &lt;mxCell id=&quot;rel_conduz&quot; value=&quot;&amp;lt;b&amp;gt;CONDUZ&amp;lt;/b&amp;gt;&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;strokeWidth=2;fontColor=#0f766e;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;795&quot; y=&quot;205&quot; width=&quot;90&quot; height=&quot;60&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Sessao -&gt; Conduz --&gt;
+        &lt;mxCell id=&quot;edge_sessao_conduz&quot; value=&quot;&amp;lt;b&amp;gt;(1, 1)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ent_sessao&quot; target=&quot;rel_conduz&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Conduz -&gt; Psicologo --&gt;
+        &lt;mxCell id=&quot;edge_conduz_psi&quot; value=&quot;&amp;lt;b&amp;gt;(1, N)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;rel_conduz&quot; target=&quot;ent_psicologo&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- RELACIONAMENTO 3: POSSUI --&gt;
+        &lt;mxCell id=&quot;rel_possui&quot; value=&quot;&amp;lt;b&amp;gt;POSSUI&amp;lt;/b&amp;gt;&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;fontColor=#b45309;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;125&quot; y=&quot;370&quot; width=&quot;90&quot; height=&quot;60&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Paciente -&gt; Possui --&gt;
+        &lt;mxCell id=&quot;edge_pac_possui&quot; value=&quot;&amp;lt;b&amp;gt;(1, N)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ent_paciente&quot; target=&quot;rel_possui&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Conexao Possui -&gt; Prontuario --&gt;
+        &lt;mxCell id=&quot;edge_possui_pront&quot; value=&quot;&amp;lt;b&amp;gt;(1, 1)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;strokeWidth=2;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;rel_possui&quot; target=&quot;ent_prontuario&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- RELACIONAMENTO 4: GERA --&gt;
+        &lt;mxCell id=&quot;rel_gera&quot; value=&quot;&amp;lt;b&amp;gt;GERA&amp;lt;/b&amp;gt;&quot; style=&quot;rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;strokeWidth=2;dashed=1;fontColor=#475569;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;400&quot; y=&quot;520&quot; width=&quot;80&quot; height=&quot;50&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;edge_sessao_gera&quot; value=&quot;&amp;lt;b&amp;gt;(0, 1)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#64748b;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ent_sessao&quot; target=&quot;rel_gera&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;mxCell id=&quot;edge_gera_pront&quot; value=&quot;&amp;lt;b&amp;gt;(1, 1)&amp;lt;/b&amp;gt;&quot; style=&quot;endArrow=none;html=1;rounded=0;dashed=1;strokeWidth=2;strokeColor=#64748b;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;labelBackgroundColor=#e2e8f0;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;rel_gera&quot; target=&quot;ent_prontuario&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Legenda --&gt;
+        &lt;mxCell id=&quot;legend&quot; value=&quot;&amp;lt;b&amp;gt;LEGENDA DO MODELO:&amp;lt;/b&amp;gt;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;● Identificador (PK)&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;○ Atributo Descritivo&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;◇ Relacionamento&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;amp;nbsp;&amp;lt;b&amp;gt;(1, 1) / (1, N)&amp;lt;/b&amp;gt; Cardinalidade Mín/Máx&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#334155;fontSize=11;align=center;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;510&quot; y=&quot;580&quot; width=&quot;640&quot; height=&quot;40&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 750" width="100%" height="100%" style="background-color: #f8fafc; font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <!-- Soft Shadows -->
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    
+    <!-- Gradients for Entity Headers -->
+    <linearGradient id="gradPatient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+
+    <linearGradient id="gradSession" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+
+    <linearGradient id="gradDoctor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#0f766e" />
+    </linearGradient>
+
+    <linearGradient id="gradHistory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+
+  <!-- Title Header Banner -->
+  <rect x="40" y="25" width="1140" height="72" rx="12" fill="#0f172a" filter="url(#softShadow)"/>
+  <text x="65" y="58" fill="#38bdf8" font-size="20" font-weight="bold" letter-spacing="0.5">DIAGRAMA CONCEITUAL (MODELO ENTIDADE-RELACIONAMENTO - MER)</text>
+  <text x="65" y="80" fill="#94a3b8" font-size="13">Sistema PsicoClin — Gestão de Atendimentos Clínicos, Psicólogos e Prontuários</text>
+  <rect x="1010" y="42" width="150" height="36" rx="6" fill="#1e293b" />
+  <text x="1085" y="65" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle">Notação Conceitual</text>
+
+  <!-- ======================================================== -->
+  <!-- RELATIONSHIP LINES -->
+  <!-- ======================================================== -->
+
+  <!-- 1. PACIENTE <-> REALIZA <-> SESSAO_CONSULTA -->
+  <line x1="280" y1="245" x2="345" y2="245" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="455" y1="245" x2="520" y2="245" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 2. SESSAO_CONSULTA <-> CONDUZ <-> PSICOLOGO -->
+  <line x1="770" y1="245" x2="810" y2="245" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="900" y1="245" x2="940" y2="245" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 3. PACIENTE <-> POSSUI <-> PRONTUARIO (Vertical Straight) -->
+  <line x1="160" y1="350" x2="160" y2="395" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="160" y1="465" x2="160" y2="510" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 4. SESSAO_CONSULTA <-> GERA <-> PRONTUARIO (Clear Orthogonal Path) -->
+  <path d="M 645, 365 L 645, 575 L 485, 575" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round"/>
+  <line x1="395" y1="575" x2="280" y2="575" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round"/>
+
+
+  <!-- ======================================================== -->
+  <!-- CARDINALITY BADGES -->
+  <!-- ======================================================== -->
+
+  <!-- Paciente side of Realiza -->
+  <rect x="290" y="215" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="313" y="230" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, N)</text>
+
+  <!-- Sessao side of Realiza -->
+  <rect x="465" y="215" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="488" y="230" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, 1)</text>
+
+  <!-- Sessao side of Conduz -->
+  <rect x="772" y="215" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="795" y="230" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, 1)</text>
+
+  <!-- Psicologo side of Conduz -->
+  <rect x="892" y="215" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="915" y="230" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, N)</text>
+
+  <!-- Paciente side of Possui -->
+  <rect x="175" y="360" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="198" y="375" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, N)</text>
+
+  <!-- Prontuario side of Possui -->
+  <rect x="175" y="475" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="198" y="490" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, 1)</text>
+
+  <!-- Sessao side of Gera -->
+  <rect x="655" y="380" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="678" y="395" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(0, 1)</text>
+
+  <!-- Prontuario side of Gera -->
+  <rect x="290" y="550" width="46" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="313" y="565" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, 1)</text>
+
+
+  <!-- ======================================================== -->
+  <!-- RELATIONSHIP DIAMONDS -->
+  <!-- ======================================================== -->
+
+  <!-- Rel 1: REALIZA / AGENDA (Paciente x Sessao) -->
+  <g transform="translate(400, 245)" filter="url(#softShadow)">
+    <polygon points="0,-32 55,0 0,32 -55,0" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="0" y="-4" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">AGENDA /</text>
+    <text x="0" y="12" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">REALIZA</text>
+  </g>
+
+  <!-- Rel 2: CONDUZ (Sessao x Psicologo) -->
+  <g transform="translate(855, 245)" filter="url(#softShadow)">
+    <polygon points="0,-30 45,0 0,30 -45,0" fill="#ffffff" stroke="#0d9488" stroke-width="2.2"/>
+    <text x="0" y="4" font-size="11.5" font-weight="bold" fill="#0f766e" text-anchor="middle">CONDUZ</text>
+  </g>
+
+  <!-- Rel 3: POSSUI (Paciente x Prontuario) -->
+  <g transform="translate(160, 430)" filter="url(#softShadow)">
+    <polygon points="0,-30 45,0 0,30 -45,0" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+    <text x="0" y="4" font-size="11.5" font-weight="bold" fill="#b45309" text-anchor="middle">POSSUI</text>
+  </g>
+
+  <!-- Rel 4: GERA (Sessao x Prontuario) -->
+  <g transform="translate(440, 575)" filter="url(#softShadow)">
+    <polygon points="0,-28 45,0 0,28 -45,0" fill="#ffffff" stroke="#64748b" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="0" y="4" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">GERA</text>
+  </g>
+
+
+  <!-- ======================================================== -->
+  <!-- ENTITY CARDS -->
+  <!-- ======================================================== -->
+
+  <!-- ENTIDADE 1: PACIENTE -->
+  <g transform="translate(40, 140)" filter="url(#softShadow)">
+    <rect width="240" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M 0,10 Q 0,0 10,0 L 230,0 Q 240,0 240,10 L 240,42 L 0,42 Z" fill="url(#gradPatient)"/>
+    <text x="120" y="27" fill="#ffffff" font-size="14.5" font-weight="bold" text-anchor="middle" letter-spacing="0.5">PACIENTE</text>
+    
+    <text x="16" y="66" font-size="12" fill="#0f172a" font-weight="bold">● id_paciente (PK)</text>
+    <text x="16" y="88" font-size="12" fill="#334155">○ nome</text>
+    <text x="16" y="110" font-size="12" fill="#334155">○ cpf (único)</text>
+    <text x="16" y="132" font-size="12" fill="#334155">○ data_nascimento</text>
+    <text x="16" y="154" font-size="12" fill="#334155">○ telefone / email</text>
+    <text x="16" y="176" font-size="12" fill="#334155">○ queixa_principal</text>
+    <text x="16" y="198" font-size="12" fill="#334155">○ ativo (status)</text>
+  </g>
+
+  <!-- ENTIDADE 2: SESSAO_CONSULTA -->
+  <g transform="translate(520, 140)" filter="url(#softShadow)">
+    <rect width="250" height="225" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M 0,10 Q 0,0 10,0 L 240,0 Q 250,0 250,10 L 250,42 L 0,42 Z" fill="url(#gradSession)"/>
+    <text x="125" y="27" fill="#ffffff" font-size="14.5" font-weight="bold" text-anchor="middle" letter-spacing="0.5">SESSAO_CONSULTA</text>
+    
+    <text x="16" y="66" font-size="12" fill="#0f172a" font-weight="bold">● id_sessao (PK)</text>
+    <text x="16" y="88" font-size="12" fill="#334155">○ data_hora</text>
+    <text x="16" y="110" font-size="12" fill="#334155">○ modalidade (Pres/Rem)</text>
+    <text x="16" y="132" font-size="12" fill="#334155">○ status (Agend/Concl...)</text>
+    <text x="16" y="154" font-size="12" fill="#334155">○ notas_iniciais</text>
+    <text x="16" y="176" font-size="12" fill="#334155">○ notas_evolucao</text>
+    <text x="16" y="198" font-size="12" fill="#334155">○ motivo_cancelamento</text>
+  </g>
+
+  <!-- ENTIDADE 3: PSICOLOGO -->
+  <g transform="translate(940, 140)" filter="url(#softShadow)">
+    <rect width="240" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M 0,10 Q 0,0 10,0 L 230,0 Q 240,0 240,10 L 240,42 L 0,42 Z" fill="url(#gradDoctor)"/>
+    <text x="120" y="27" fill="#ffffff" font-size="14.5" font-weight="bold" text-anchor="middle" letter-spacing="0.5">PSICOLOGO</text>
+    
+    <text x="16" y="66" font-size="12" fill="#0f172a" font-weight="bold">● id_psicologo (PK)</text>
+    <text x="16" y="88" font-size="12" fill="#334155">○ nome</text>
+    <text x="16" y="110" font-size="12" fill="#334155">○ crp (registro único)</text>
+    <text x="16" y="132" font-size="12" fill="#334155">○ email / telefone</text>
+    <text x="16" y="154" font-size="12" fill="#334155">○ abordagem_teorica</text>
+    <text x="16" y="176" font-size="12" fill="#334155">○ ativo (status)</text>
+  </g>
+
+  <!-- ENTIDADE 4: PRONTUARIO / EVOLUCAO -->
+  <g transform="translate(40, 510)" filter="url(#softShadow)">
+    <rect width="240" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M 0,10 Q 0,0 10,0 L 230,0 Q 240,0 240,10 L 240,40 L 0,40 Z" fill="url(#gradHistory)"/>
+    <text x="120" y="25" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle" letter-spacing="0.5">PRONTUARIO / EVOLUCAO</text>
+    
+    <text x="16" y="65" font-size="12" fill="#0f172a" font-weight="bold">● id_historico (PK)</text>
+    <text x="16" y="88" font-size="12" fill="#334155">○ data_registro</text>
+    <text x="16" y="110" font-size="12" fill="#334155">○ anotacao_evolucao</text>
+    <text x="16" y="132" font-size="12" fill="#334155">○ tipo_registro</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- LEGENDA DO MODELO -->
+  <!-- ======================================================== -->
+  <g transform="translate(540, 640)" filter="url(#softShadow)">
+    <rect width="640" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="20" y="24" font-size="11.5" font-weight="bold" fill="#0f172a" letter-spacing="0.5">LEGENDA DO MODELO CONCEITUAL:</text>
+    
+    <circle cx="28" cy="48" r="5" fill="#0f172a"/>
+    <text x="40" y="52" font-size="11" fill="#475569">Identificador (PK)</text>
+    
+    <circle cx="170" cy="48" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <text x="182" y="52" font-size="11" fill="#475569">Atributo Descritivo</text>
+    
+    <polygon points="315,44 323,48 315,52 307,48" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="330" y="52" font-size="11" fill="#475569">Relacionamento</text>
+    
+    <rect x="440" y="38" width="40" height="20" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+    <text x="460" y="52" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="middle">(1, N)</text>
+    <text x="490" y="52" font-size="11" fill="#475569">Cardinalidade Mín/Máx</text>
+  </g>
+
+</svg>

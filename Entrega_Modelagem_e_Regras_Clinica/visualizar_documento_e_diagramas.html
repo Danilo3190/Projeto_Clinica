@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documentação do Sistema PsicoClin - Contexto, Regras e Diagramas</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #0f172a;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+      color: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+    }
+    header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    header p { color: #93c5fd; font-size: 1.1rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    p, ul { margin-bottom: 1rem; color: #334155; }
+    ul { padding-left: 1.5rem; }
+    li { margin-bottom: 0.5rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background-color: #f8fafc; }
+    tr:hover { background-color: #f1f5f9; }
+    .rule-code { font-weight: bold; color: var(--primary); }
+    .diagram-container {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      overflow-x: auto;
+    }
+    .diagram-container img, .diagram-container object {
+      width: 100%;
+      min-width: 800px;
+      display: block;
+    }
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: #334155;
+    }
+    .btn-secondary:hover { background: #1e293b; }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .actions { display: none; }
+      .card { box-shadow: none; border: none; padding: 1rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sistema PsicoClin — Gestão de Clínica de Psicologia</h1>
+      <p>Documento de Contexto do Sistema, Principais Regras de Negócio e Modelagem de Dados</p>
+      <span class="badge">Trabalho de Graduação / Atividade Técnica</span>
+    </header>
+
+    <div class="card">
+      <h2>1. Contexto do Sistema</h2>
+      <p>
+        O <strong>PsicoClin</strong> é um sistema computacional desenvolvido para modernizar, organizar e otimizar o atendimento clínico e a gestão administrativa de clínicas de psicologia.
+        O sistema soluciona o controle descentralizado de agendamentos, elimina o uso de papéis em prontuários e assegura sigilo absoluto das informações em conformidade com a <strong>LGPD (Lei nº 13.709/2018)</strong> e o <strong>Código de Ética do Psicólogo</strong>.
+      </p>
+      <p>O software conta com três módulos integrados:</p>
+      <ul>
+        <li><strong>Módulo de Pacientes (CRUD 1):</strong> Cadastro completo, validação de CPF único, telefone, e-mail, queixa principal e prontuário evolutivo.</li>
+        <li><strong>Módulo de Psicólogos (CRUD 2):</strong> Cadastro profissional com validação e unicidade de CRP, abordagem teórica (TCC, Psicanálise, Humanista, Gestalt-terapia) e canais de contato.</li>
+        <li><strong>Módulo de Sessões e Agenda (CRUD 3):</strong> Agendamento inteligente vinculando Paciente e Psicólogo, seleção de modalidade (Presencial ou Remoto), controle de status (Agendada, Confirmada, Em Atendimento, Concluída, Cancelada) e registro de evolução clínica.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Principais Regras de Negócio (RN)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%;">Código</th>
+            <th style="width: 30%;">Regra de Negócio</th>
+            <th style="width: 55%;">Descrição e Impacto no Sistema</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rule-code">RN01</td>
+            <td><strong>Unicidade do CPF</strong></td>
+            <td>Não é permitido cadastrar mais de um paciente com o mesmo número de CPF. O sistema valida formato e duplicidade.</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN02</td>
+            <td><strong>Validação e Unicidade do CRP</strong></td>
+            <td>Todo psicólogo deve possuir registro ativo e exclusivo no Conselho Regional de Psicologia (CRP).</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN03</td>
+            <td><strong>Bloqueio de Conflito de Horários</strong></td>
+            <td>O sistema bloqueia agendamentos sobrepostos ou simultâneos para o mesmo psicólogo no mesmo horário.</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN04</td>
+            <td><strong>Validação Temporal de Sessões</strong></td>
+            <td>Não são permitidos agendamentos para datas e horários retroativos ao instante atual.</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN05</td>
+            <td><strong>Ciclo de Vida da Sessão</strong></td>
+            <td>A consulta evolui ordenadamente: <em>Agendada &rarr; Confirmada &rarr; Em Atendimento &rarr; Concluída ou Cancelada</em>. Cancelamentos exigem justificativa.</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN06</td>
+            <td><strong>Sigilo e Evolução de Prontuário</strong></td>
+            <td>Ao concluir uma sessão, as anotações clínicas são gravadas permanentemente na linha do tempo do paciente com data, hora e identificação do psicólogo.</td>
+          </tr>
+          <tr>
+            <td class="rule-code">RN07</td>
+            <td><strong>Integridade Relacional de Registros</strong></td>
+            <td>A inativação de um paciente ou profissional impede novos agendamentos e preserva intacto todo o histórico de consultas anteriores.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3. Diagrama Conceitual (Modelo Entidade-Relacionamento)</h2>
+      <p>Abaixo está a representação vetorial em SVG das entidades, atributos essenciais, relacionamentos e cardinalidades:</p>
+      <div class="diagram-container">
+        <object data="diagrama_conceitual.svg" type="image/svg+xml" width="100%"></object>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Diagrama Lógico de Dados (Modelo Relacional)</h2>
+      <p>Abaixo está o esquema relacional com chaves primárias (PK), chaves estrangeiras (FK), tipos SQL e regras de integridade:</p>
+      <div class="diagram-container">
+        <object data="diagrama_logico.svg" type="image/svg+xml" width="100%"></object>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Arquivos Gerados para Entrega</h2>
+      <div class="actions">
+        <a class="btn" href="Descricao_Contexto_e_Regras_Negocio_Clinica.docx" download>📄 Baixar Documento Word (.docx)</a>
+        <a class="btn btn-secondary" href="diagrama_conceitual.svg" target="_blank">🖼️ Abrir Diagrama Conceitual (SVG)</a>
+        <a class="btn btn-secondary" href="diagrama_logico.svg" target="_blank">📊 Abrir Diagrama Lógico (SVG)</a>
+        <button class="btn" style="background:#059669; border:none; cursor:pointer;" onclick="window.print()">🖨️ Salvar em PDF (Imprimir Página)</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

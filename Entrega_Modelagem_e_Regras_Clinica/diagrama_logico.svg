@@ -1,0 +1,299 @@
+<svg content="&lt;mxfile host=&quot;app.diagrams.net&quot; modified=&quot;2026-09-03T23:20:00.000Z&quot; agent=&quot;5.0&quot; version=&quot;21.0.0&quot; type=&quot;device&quot;&gt;
+  &lt;diagram id=&quot;relacional_clinica&quot; name=&quot;Diagrama Logico Relacional&quot;&gt;
+    &lt;mxGraphModel dx=&quot;1200&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1200&quot; pageHeight=&quot;800&quot; math=&quot;0&quot; shadow=&quot;1&quot;&gt;
+      &lt;root&gt;
+        &lt;mxCell id=&quot;0&quot;/&gt;
+        &lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;
+
+        &lt;!-- Banner Titulo --&gt;
+        &lt;mxCell id=&quot;title_log&quot; value=&quot;&amp;lt;b&amp;gt;DIAGRAMA LÓGICO DE DADOS (MODELO RELACIONAL) — SISTEMA PSICOCLIN&amp;lt;/b&amp;gt;&amp;lt;br&amp;gt;&amp;lt;font style=&amp;quot;font-size: 12px;&amp;quot;&amp;gt;Tabelas com Chaves Primárias (PK), Estrangeiras (FK), Tipos de Dados e Restrições&amp;lt;/font&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;fillColor=#0f172a;strokeColor=#1e293b;fontColor=#38bdf8;fontSize=15;align=center;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;40&quot; y=&quot;30&quot; width=&quot;1120&quot; height=&quot;60&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- TABELA: TB_PACIENTE --&gt;
+        &lt;mxCell id=&quot;tb_paciente&quot; value=&quot;&amp;lt;b&amp;gt;TB_PACIENTE&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;🔑 id_paciente&amp;lt;/b&amp;gt; : VARCHAR(36) PK&amp;lt;br&amp;gt;nome : VARCHAR(120) NOT NULL&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;★ cpf&amp;lt;/b&amp;gt; : VARCHAR(14) UNIQUE, NN&amp;lt;br&amp;gt;data_nascimento : DATE NOT NULL&amp;lt;br&amp;gt;email : VARCHAR(100) NOT NULL&amp;lt;br&amp;gt;telefone : VARCHAR(20) NOT NULL&amp;lt;br&amp;gt;queixa_principal : TEXT&amp;lt;br&amp;gt;ativo : BOOLEAN DEFAULT 1&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1e40af;fontColor=#ffffff;strokeColor=#1d4ed8;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;40&quot; y=&quot;140&quot; width=&quot;290&quot; height=&quot;230&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- TABELA: TB_SESSAO --&gt;
+        &lt;mxCell id=&quot;tb_sessao&quot; value=&quot;&amp;lt;b&amp;gt;TB_SESSAO&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;🔑 id_sessao&amp;lt;/b&amp;gt; : VARCHAR(36) PK&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;🔗 id_paciente&amp;lt;/b&amp;gt; : VARCHAR(36) FK&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;🔗 id_psicologo&amp;lt;/b&amp;gt; : VARCHAR(36) FK&amp;lt;br&amp;gt;data_hora : DATETIME NOT NULL&amp;lt;br&amp;gt;modalidade : ENUM(&amp;#39;Pres&amp;#39;,&amp;#39;Rem&amp;#39;)&amp;lt;br&amp;gt;status : ENUM(&amp;#39;Agend&amp;#39;,&amp;#39;Concl&amp;#39;)&amp;lt;br&amp;gt;notas_iniciais : TEXT&amp;lt;br&amp;gt;notas_evolucao : TEXT&amp;lt;br&amp;gt;motivo_cancelamento : VARCHAR(255)&amp;lt;br&amp;gt;criado_em : TIMESTAMP&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#6b21a8;fontColor=#ffffff;strokeColor=#581c87;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;450&quot; y=&quot;140&quot; width=&quot;280&quot; height=&quot;270&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- TABELA: TB_PSICOLOGO --&gt;
+        &lt;mxCell id=&quot;tb_psicologo&quot; value=&quot;&amp;lt;b&amp;gt;TB_PSICOLOGO&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;🔑 id_psicologo&amp;lt;/b&amp;gt; : VARCHAR(36) PK&amp;lt;br&amp;gt;nome : VARCHAR(120) NOT NULL&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;★ crp&amp;lt;/b&amp;gt; : VARCHAR(20) UNIQUE, NN&amp;lt;br&amp;gt;email : VARCHAR(100) NOT NULL&amp;lt;br&amp;gt;telefone : VARCHAR(20) NOT NULL&amp;lt;br&amp;gt;abordagem : ENUM(&amp;#39;TCC&amp;#39;,&amp;#39;Psic&amp;#39;)&amp;lt;br&amp;gt;ativo : BOOLEAN DEFAULT 1&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0f766e;fontColor=#ffffff;strokeColor=#115e59;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;850&quot; y=&quot;140&quot; width=&quot;290&quot; height=&quot;210&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- TABELA: TB_PRONTUARIO_HISTORICO --&gt;
+        &lt;mxCell id=&quot;tb_prontuario&quot; value=&quot;&amp;lt;b&amp;gt;TB_PRONTUARIO_HISTORICO&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:4px;&amp;quot;&amp;gt;&amp;lt;b&amp;gt;🔑 id_historico&amp;lt;/b&amp;gt; : VARCHAR(36) PK&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;🔗 id_paciente&amp;lt;/b&amp;gt; : VARCHAR(36) FK&amp;lt;br&amp;gt;&amp;lt;b&amp;gt;🔗 id_sessao&amp;lt;/b&amp;gt; : VARCHAR(36) FK (opt)&amp;lt;br&amp;gt;data_registro : DATETIME NOT NULL&amp;lt;br&amp;gt;anotacao_clinica : TEXT NOT NULL&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#b45309;fontColor=#ffffff;strokeColor=#92400e;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;40&quot; y=&quot;470&quot; width=&quot;310&quot; height=&quot;180&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- FK: Paciente -&gt; Sessao --&gt;
+        &lt;mxCell id=&quot;fk_pac_sessao&quot; value=&quot;1:N (FK_SESSAO_PACIENTE)&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;strokeWidth=2.5;strokeColor=#2563eb;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tb_paciente&quot; target=&quot;tb_sessao&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- FK: Psicologo -&gt; Sessao --&gt;
+        &lt;mxCell id=&quot;fk_psi_sessao&quot; value=&quot;1:N (FK_SESSAO_PSICOLOGO)&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;strokeWidth=2.5;strokeColor=#0d9488;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tb_psicologo&quot; target=&quot;tb_sessao&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- FK: Paciente -&gt; Prontuario --&gt;
+        &lt;mxCell id=&quot;fk_pac_pront&quot; value=&quot;1:N (FK_HIST_PACIENTE)&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=2.5;strokeColor=#d97706;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tb_paciente&quot; target=&quot;tb_prontuario&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- FK: Sessao -&gt; Prontuario --&gt;
+        &lt;mxCell id=&quot;fk_sessao_pront&quot; value=&quot;1:1 (Opcional)&quot; style=&quot;edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;strokeColor=#7c3aed;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tb_sessao&quot; target=&quot;tb_prontuario&quot;&gt;
+          &lt;mxGeometry relative=&quot;1&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+        &lt;!-- Restricoes e Regras --&gt;
+        &lt;mxCell id=&quot;box_restricoes&quot; value=&quot;&amp;lt;b&amp;gt;RESTRIÇÕES DE INTEGRIDADE E REGRAS RELACIONAIS&amp;lt;/b&amp;gt;&amp;lt;hr&amp;gt;&amp;lt;p align=&amp;quot;left&amp;quot; style=&amp;quot;margin:0px;padding-left:6px;&amp;quot;&amp;gt;• &amp;lt;b&amp;gt;FK_SESSAO_PACIENTE:&amp;lt;/b&amp;gt; TB_SESSAO(id_paciente) → TB_PACIENTE(id_paciente) [ON DELETE RESTRICT]&amp;lt;br&amp;gt;• &amp;lt;b&amp;gt;FK_SESSAO_PSICOLOGO:&amp;lt;/b&amp;gt; TB_SESSAO(id_psicologo) → TB_PSICOLOGO(id_psicologo) [ON DELETE RESTRICT]&amp;lt;br&amp;gt;• &amp;lt;b&amp;gt;FK_HIST_PACIENTE:&amp;lt;/b&amp;gt; TB_PRONTUARIO(id_paciente) → TB_PACIENTE(id_paciente) [ON DELETE CASCADE]&amp;lt;br&amp;gt;• &amp;lt;b&amp;gt;UQ_PACIENTE_CPF &amp;amp;amp; UQ_PSICOLOGO_CRP:&amp;lt;/b&amp;gt; Índices únicos garantem unicidade sem repetições.&amp;lt;br&amp;gt;• &amp;lt;b&amp;gt;IDX_CONFLITO_HORARIO:&amp;lt;/b&amp;gt; Índice composto em (id_psicologo, data_hora) bloqueia agendamentos simultâneos.&amp;lt;/p&amp;gt;&quot; style=&quot;swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1e293b;fontColor=#f8fafc;strokeColor=#334155;rounded=1;shadow=1;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;
+          &lt;mxGeometry x=&quot;450&quot; y=&quot;470&quot; width=&quot;690&quot; height=&quot;180&quot; as=&quot;geometry&quot;/&gt;
+        &lt;/mxCell&gt;
+
+      &lt;/root&gt;
+    &lt;/mxGraphModel&gt;
+  &lt;/diagram&gt;
+&lt;/mxfile&gt;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" height="100%" style="background-color: #f8fafc; font-family: 'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <filter id="softShadowLog" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="2" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="40" y="25" width="1120" height="72" rx="12" fill="#0f172a" filter="url(#softShadowLog)"/>
+  <text x="65" y="58" fill="#38bdf8" font-size="20" font-weight="bold" letter-spacing="0.5">DIAGRAMA LÓGICO DE DADOS (MODELO RELACIONAL)</text>
+  <text x="65" y="80" fill="#94a3b8" font-size="13">Esquema Relacional com Chaves Primárias (PK), Estrangeiras (FK), Tipos de Dados e Restrições</text>
+  <rect x="990" y="42" width="145" height="36" rx="6" fill="#1e293b" />
+  <text x="1062" y="65" fill="#38bdf8" font-size="12" font-weight="600" text-anchor="middle">Modelo Físico/Lógico</text>
+
+  <!-- ======================================================== -->
+  <!-- RELATIONSHIP PATHS (Clean Lines, Perfectly Centered) -->
+  <!-- ======================================================== -->
+  
+  <!-- TB_PACIENTE (id_paciente) -> TB_SESSAO (id_paciente) -->
+  <path d="M 330, 205 L 400, 205 L 400, 240 L 460, 240" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="334" cy="205" r="4" fill="#2563eb"/>
+  <polyline points="450,234 460,240 450,246" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- TB_PSICOLOGO (id_psicologo) -> TB_SESSAO (id_psicologo) -->
+  <path d="M 860, 205 L 795, 205 L 795, 270 L 735, 270" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="856" cy="205" r="4" fill="#0d9488"/>
+  <polyline points="745,264 735,270 745,276" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+
+  <!-- TB_PACIENTE (id_paciente) -> TB_PRONTUARIO (id_paciente) -->
+  <path d="M 185, 430 L 185, 520" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="185" cy="434" r="4" fill="#d97706"/>
+  <polyline points="178,510 185,520 192,510" fill="none" stroke="#d97706" stroke-width="2.5"/>
+
+  <!-- TB_SESSAO (id_sessao) -> TB_PRONTUARIO (id_sessao) -->
+  <path d="M 520, 485 L 520, 600 L 350, 600" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round"/>
+  <circle cx="520" cy="490" r="3.5" fill="#7c3aed"/>
+  <polyline points="360,594 350,600 360,606" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+
+
+  <!-- ======================================================== -->
+  <!-- TABLE: TB_PACIENTE -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 135)" filter="url(#softShadowLog)">
+    <rect width="290" height="295" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0,8 Q 0,0 8,0 L 282,0 Q 290,0 290,8 L 290,40 L 0,40 Z" fill="#1e40af"/>
+    <text x="14" y="25" fill="#ffffff" font-size="14" font-weight="bold">TB_PACIENTE</text>
+    <text x="275" y="25" fill="#93c5fd" font-size="11" text-anchor="end">[Tabela]</text>
+
+    <!-- Header bar -->
+    <rect x="0" y="40" width="290" height="24" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="12" y="56" font-size="11" font-weight="bold" fill="#64748b">COLUNA</text>
+    <text x="175" y="56" font-size="11" font-weight="bold" fill="#64748b">TIPO &amp; REGRA</text>
+
+    <!-- Rows -->
+    <text x="12" y="82" font-size="11" font-weight="bold" fill="#0f172a">🔑 id_paciente</text>
+    <text x="175" y="82" font-size="11" fill="#2563eb" font-weight="600">VARCHAR(36) PK</text>
+
+    <line x1="0" y1="92" x2="290" y2="92" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="108" font-size="11" fill="#1e293b">nome</text>
+    <text x="175" y="108" font-size="11" fill="#475569">VARCHAR(120) NN</text>
+
+    <line x1="0" y1="118" x2="290" y2="118" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="134" font-size="11" font-weight="bold" fill="#0f172a">★ cpf</text>
+    <text x="175" y="134" font-size="11" fill="#059669">VARCHAR(14) UQ, NN</text>
+
+    <line x1="0" y1="144" x2="290" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="160" font-size="11" fill="#1e293b">data_nascimento</text>
+    <text x="175" y="160" font-size="11" fill="#475569">DATE NOT NULL</text>
+
+    <line x1="0" y1="170" x2="290" y2="170" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="186" font-size="11" fill="#1e293b">email</text>
+    <text x="175" y="186" font-size="11" fill="#475569">VARCHAR(100) NN</text>
+
+    <line x1="0" y1="196" x2="290" y2="196" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="212" font-size="11" fill="#1e293b">telefone</text>
+    <text x="175" y="212" font-size="11" fill="#475569">VARCHAR(20) NN</text>
+
+    <line x1="0" y1="222" x2="290" y2="222" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="238" font-size="11" fill="#1e293b">queixa_principal</text>
+    <text x="175" y="238" font-size="11" fill="#475569">TEXT</text>
+
+    <line x1="0" y1="248" x2="290" y2="248" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="264" font-size="11" fill="#1e293b">ativo</text>
+    <text x="175" y="264" font-size="11" fill="#475569">BOOLEAN DEFAULT 1</text>
+  </g>
+
+
+  <!-- ======================================================== -->
+  <!-- TABLE: TB_SESSAO -->
+  <!-- ======================================================== -->
+  <g transform="translate(460, 135)" filter="url(#softShadowLog)">
+    <rect width="275" height="350" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0,8 Q 0,0 8,0 L 267,0 Q 275,0 275,8 L 275,40 L 0,40 Z" fill="#6b21a8"/>
+    <text x="14" y="25" fill="#ffffff" font-size="14" font-weight="bold">TB_SESSAO</text>
+    <text x="260" y="25" fill="#d8b4fe" font-size="11" text-anchor="end">[Tabela]</text>
+
+    <!-- Columns Header -->
+    <rect x="0" y="40" width="275" height="24" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="12" y="56" font-size="11" font-weight="bold" fill="#64748b">COLUNA</text>
+    <text x="155" y="56" font-size="11" font-weight="bold" fill="#64748b">TIPO &amp; REGRA</text>
+
+    <!-- Rows -->
+    <text x="12" y="82" font-size="11" font-weight="bold" fill="#0f172a">🔑 id_sessao</text>
+    <text x="155" y="82" font-size="11" fill="#2563eb" font-weight="600">VARCHAR(36) PK</text>
+
+    <line x1="0" y1="92" x2="275" y2="92" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="108" font-size="11" font-weight="bold" fill="#1d4ed8">🔗 id_paciente</text>
+    <text x="155" y="108" font-size="11" fill="#1d4ed8" font-weight="bold">VARCHAR(36) FK</text>
+
+    <line x1="0" y1="118" x2="275" y2="118" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="134" font-size="11" font-weight="bold" fill="#0f766e">🔗 id_psicologo</text>
+    <text x="155" y="134" font-size="11" fill="#0f766e" font-weight="bold">VARCHAR(36) FK</text>
+
+    <line x1="0" y1="144" x2="275" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="160" font-size="11" fill="#1e293b">data_hora</text>
+    <text x="155" y="160" font-size="11" fill="#475569">DATETIME NOT NULL</text>
+
+    <line x1="0" y1="170" x2="275" y2="170" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="186" font-size="11" fill="#1e293b">modalidade</text>
+    <text x="155" y="186" font-size="11" fill="#475569">ENUM(Pres, Rem)</text>
+
+    <line x1="0" y1="196" x2="275" y2="196" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="212" font-size="11" fill="#1e293b">status</text>
+    <text x="155" y="212" font-size="11" fill="#475569">ENUM(Agend, Concl)</text>
+
+    <line x1="0" y1="222" x2="275" y2="222" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="238" font-size="11" fill="#1e293b">notas_iniciais</text>
+    <text x="155" y="238" font-size="11" fill="#475569">TEXT</text>
+
+    <line x1="0" y1="248" x2="275" y2="248" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="264" font-size="11" fill="#1e293b">notas_evolucao</text>
+    <text x="155" y="264" font-size="11" fill="#475569">TEXT</text>
+
+    <line x1="0" y1="274" x2="275" y2="274" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="290" font-size="11" fill="#1e293b">motivo_cancelamento</text>
+    <text x="155" y="290" font-size="11" fill="#475569">VARCHAR(255)</text>
+
+    <line x1="0" y1="300" x2="275" y2="300" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="316" font-size="11" fill="#1e293b">criado_em</text>
+    <text x="155" y="316" font-size="11" fill="#475569">TIMESTAMP NOW</text>
+  </g>
+
+
+  <!-- ======================================================== -->
+  <!-- TABLE: TB_PSICOLOGO -->
+  <!-- ======================================================== -->
+  <g transform="translate(860, 135)" filter="url(#softShadowLog)">
+    <rect width="280" height="275" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0,8 Q 0,0 8,0 L 272,0 Q 280,0 280,8 L 280,40 L 0,40 Z" fill="#0f766e"/>
+    <text x="14" y="25" fill="#ffffff" font-size="14" font-weight="bold">TB_PSICOLOGO</text>
+    <text x="265" y="25" fill="#99f6e4" font-size="11" text-anchor="end">[Tabela]</text>
+
+    <!-- Columns Header -->
+    <rect x="0" y="40" width="280" height="24" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="12" y="56" font-size="11" font-weight="bold" fill="#64748b">COLUNA</text>
+    <text x="170" y="56" font-size="11" font-weight="bold" fill="#64748b">TIPO &amp; REGRA</text>
+
+    <!-- Rows -->
+    <text x="12" y="82" font-size="11" font-weight="bold" fill="#0f172a">🔑 id_psicologo</text>
+    <text x="170" y="82" font-size="11" fill="#2563eb" font-weight="600">VARCHAR(36) PK</text>
+
+    <line x1="0" y1="92" x2="280" y2="92" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="108" font-size="11" fill="#1e293b">nome</text>
+    <text x="170" y="108" font-size="11" fill="#475569">VARCHAR(120) NN</text>
+
+    <line x1="0" y1="118" x2="280" y2="118" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="134" font-size="11" font-weight="bold" fill="#0f172a">★ crp</text>
+    <text x="170" y="134" font-size="11" fill="#059669">VARCHAR(20) UQ, NN</text>
+
+    <line x1="0" y1="144" x2="280" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="160" font-size="11" fill="#1e293b">email</text>
+    <text x="170" y="160" font-size="11" fill="#475569">VARCHAR(100) NN</text>
+
+    <line x1="0" y1="170" x2="280" y2="170" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="186" font-size="11" fill="#1e293b">telefone</text>
+    <text x="170" y="186" font-size="11" fill="#475569">VARCHAR(20) NN</text>
+
+    <line x1="0" y1="196" x2="280" y2="196" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="212" font-size="11" fill="#1e293b">abordagem</text>
+    <text x="170" y="212" font-size="11" fill="#475569">ENUM(TCC, Psican...)</text>
+
+    <line x1="0" y1="222" x2="280" y2="222" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="238" font-size="11" fill="#1e293b">ativo</text>
+    <text x="170" y="238" font-size="11" fill="#475569">BOOLEAN DEFAULT 1</text>
+  </g>
+
+
+  <!-- ======================================================== -->
+  <!-- TABLE: TB_PRONTUARIO_HISTORICO -->
+  <!-- ======================================================== -->
+  <g transform="translate(40, 520)" filter="url(#softShadowLog)">
+    <rect width="310" height="215" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0,8 Q 0,0 8,0 L 302,0 Q 310,0 310,8 L 310,40 L 0,40 Z" fill="#b45309"/>
+    <text x="14" y="25" fill="#ffffff" font-size="13" font-weight="bold">TB_PRONTUARIO_HISTORICO</text>
+    <text x="295" y="25" fill="#fde68a" font-size="11" text-anchor="end">[Tabela]</text>
+
+    <rect x="0" y="40" width="310" height="24" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5"/>
+    <text x="12" y="56" font-size="11" font-weight="bold" fill="#64748b">COLUNA</text>
+    <text x="185" y="56" font-size="11" font-weight="bold" fill="#64748b">TIPO &amp; REGRA</text>
+
+    <text x="12" y="82" font-size="11" font-weight="bold" fill="#0f172a">🔑 id_historico</text>
+    <text x="185" y="82" font-size="11" fill="#2563eb" font-weight="600">VARCHAR(36) PK</text>
+
+    <line x1="0" y1="92" x2="310" y2="92" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="108" font-size="11" font-weight="bold" fill="#1d4ed8">🔗 id_paciente</text>
+    <text x="185" y="108" font-size="11" fill="#1d4ed8" font-weight="bold">VARCHAR(36) FK</text>
+
+    <line x1="0" y1="118" x2="310" y2="118" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="134" font-size="11" font-weight="bold" fill="#6b21a8">🔗 id_sessao</text>
+    <text x="185" y="134" font-size="11" fill="#6b21a8">VARCHAR(36) FK (opt)</text>
+
+    <line x1="0" y1="144" x2="310" y2="144" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="160" font-size="11" fill="#1e293b">data_registro</text>
+    <text x="185" y="160" font-size="11" fill="#475569">DATETIME NOT NULL</text>
+
+    <line x1="0" y1="170" x2="310" y2="170" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="12" y="186" font-size="11" fill="#1e293b">anotacao_clinica</text>
+    <text x="185" y="186" font-size="11" fill="#475569">TEXT NOT NULL</text>
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- RELATIONAL CONSTRAINTS BOX -->
+  <!-- ======================================================== -->
+  <g transform="translate(460, 520)" filter="url(#softShadowLog)">
+    <rect width="680" height="215" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path d="M 0,8 Q 0,0 8,0 L 672,0 Q 680,0 680,8 L 680,36 L 0,36 Z" fill="#1e293b"/>
+    <text x="18" y="24" font-size="12.5" font-weight="bold" fill="#f8fafc" letter-spacing="0.5">RESTRIÇÕES DE INTEGRIDADE E REGRAS RELACIONAIS</text>
+
+    <text x="18" y="60" font-size="12" font-weight="bold" fill="#0f172a">1. Integridade Referencial (Foreign Keys):</text>
+    <text x="32" y="80" font-size="11.5" fill="#334155">• FK_SESSAO_PACIENTE: TB_SESSAO (id_paciente) → TB_PACIENTE (id_paciente) [ON DELETE RESTRICT]</text>
+    <text x="32" y="98" font-size="11.5" fill="#334155">• FK_SESSAO_PSICOLOGO: TB_SESSAO (id_psicologo) → TB_PSICOLOGO (id_psicologo) [ON DELETE RESTRICT]</text>
+    <text x="32" y="116" font-size="11.5" fill="#334155">• FK_HIST_PACIENTE: TB_PRONTUARIO (id_paciente) → TB_PACIENTE (id_paciente) [ON DELETE CASCADE/RESTRICT]</text>
+
+    <text x="18" y="145" font-size="12" font-weight="bold" fill="#0f172a">2. Índices e Chaves Únicas (Constraints):</text>
+    <text x="32" y="165" font-size="11.5" fill="#047857">• UQ_PACIENTE_CPF (cpf) e UQ_PSICOLOGO_CRP (crp) — Garantem unicidade cadastral no banco.</text>
+    <text x="32" y="185" font-size="11.5" fill="#047857">• IDX_CONFLITO_HORARIO (id_psicologo, data_hora) — Impede duplicidade de agendamento no mesmo horário.</text>
+  </g>
+
+</svg>

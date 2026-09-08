@@ -1,134 +1,120 @@
-# 📄 Documento de Especificação de Requisitos de Software (SRS)
-## Sistema de Gestão para Clínica de Psicologia (*PsicoClin*)
+﻿# 📄 Documento de Especificação de Requisitos e Arquitetura de Software (SRS)
+## Sistema Integrado de Gestão para Clínica de Psicologia (*PsicoClin*)
 **Trabalho de Graduação (TG) – Engenharia de Software e Orientação a Objetos**
 
 ---
 
 > [!NOTE]
 > **Identificação do Documento:**
-> * **Nome do Projeto:** Sistema *PsicoClin* (Aplicativo para Gestão de Clínica de Psicologia)
-> * **Módulos Centrais:** 3 Módulos de Gestão (Pacientes, Psicólogos e Gestão/Agendamento de Sessões)
-> * **Versão:** 2.2.0
-> * **Metodologia:** Engenharia de Software (IEEE 830 / ISO/IEC 25010) e Programação Orientada a Objetos
+> * **Nome do Projeto:** Sistema *PsicoClin* (Aplicativo para Gestão Integrada de Clínica de Psicologia)
+> * **Versão do Sistema:** 3.0.0 (Release Integrado Front-end Redesenhado + Back-end REST API)
+> * **Módulos Centrais:** Dashboard Executivo de KPIs, Gestão de Pacientes, Gestão de Psicólogos, Grade Semanal Dinâmica e Prontuário com Evolução Clínica
+> * **Metodologia:** Engenharia de Software (IEEE 830 / ISO/IEC 25010), Design System Moderno e POO em TypeScript
 
 ---
 
-## 1. Visão Geral e Escopo do Projeto
+## 1. Visão Geral e Inovações da Versão 3.0
 
-### 1.1 Objetivo do Sistema
-O **PsicoClin** é um sistema computacional desenvolvido para modernizar, organizar e centralizar os atendimentos e a rotina administrativa de uma clínica de psicologia. O software realiza o cadastro completo de pacientes e seus prontuários de atendimento, faz o gerenciamento dos psicólogos com seus respectivos números de registro profissional no Conselho Regional de Psicologia (CRP) e linhas de atuação/especialidades, além de organizar toda a agenda de consultas e sessões terapêuticas.
+O **PsicoClin** é um ecossistema desenvolvido para modernizar e centralizar os atendimentos clínicos e administrativos de clínicas de psicologia. Na versão 3.0, o projeto passou por uma reformulação visual completa e pela criação de uma camada de **Back-end REST API**:
 
-### 1.2 Justificativa para a Banca do TG
-Para a apresentação do Trabalho de Graduação (TG), o sistema demonstra na prática a aplicação dos conceitos de Engenharia de Software e Programação Orientada a Objetos, integrando **3 Módulos de Gestão Completos (Criação, Consulta, Edição e Exclusão)** com total segurança das informações e respeito à privacidade do paciente (Lei Geral de Proteção de Dados - LGPD).
+1. **Front-end Moderno com Painel de Indicadores (Dashboard):**
+   - Métricas em tempo real de pacientes cadastrados, corpo clínico ativo, atendimentos previstos para o dia e taxa global de adesão/conclusão.
+   - Gráficos visuais de distribuição por linhas teóricas (TCC, Psicanálise, Humanista, Gestalt-terapia).
+   - Grade semanal visual e interativa que cruza horários de consultório com a agenda real dos profissionais.
+   - Design moderno com componentes arredondados (`rounded-3xl`), sombras translúcidas, suporte a Modo Escuro (*Dark/Light mode*) e acessibilidade visual.
+
+2. **Back-end Dedicado (REST API com Node.js + Express + TypeScript):**
+   - Servidor com rotas de API para desacoplar a camada de persistência:
+     - `GET /api/health` — Verificação de integridade do servidor.
+     - `GET /api/patients`, `POST /api/patients`, `PUT /api/patients/:id`, `DELETE /api/patients/:id` — CRUD completo de pacientes.
+     - `GET /api/psychologists`, `POST /api/psychologists`, `PUT /api/psychologists/:id`, `DELETE /api/psychologists/:id` — Gestão do corpo clínico e validação de CRP.
+     - `GET /api/appointments`, `POST /api/appointments`, `PATCH /api/appointments/:id/status` — Agendamento inteligente, bloqueio anti-conflito de 50 minutos e registro de evolução de prontuário com conformidade à LGPD.
 
 ---
 
-## 2. Perfis de Usuários do Sistema
+## 2. Perfis de Acesso do Sistema
 
 | Perfil de Acesso | Descrição da Função | Ações Permitidas no Sistema |
 |---|---|---|
-| **Recepcionista / Atendente** | Profissional que atua na recepção da clínica e atende os pacientes. | Cadastrar e editar dados de pacientes, agendar, remarcar e cancelar consultas, visualizar a agenda do dia. |
-| **Psicólogo(a)** | Profissional de saúde mental responsável pelas sessões clínicas. | Acessar a lista de suas próprias consultas, consultar o histórico do paciente e registrar anotações e evoluções de cada sessão. |
-| **Administrador(a) da Clínica** | Responsável pela gerência geral e coordenação da clínica. | Cadastrar e gerenciar psicólogos, configurar horários de atendimento e visualizar relatórios gerais da clínica. |
+| **Recepcionista / Atendente** | Responsável pela recepção e atendimento inicial. | Cadastrar e editar dados de pacientes, agendar e remarcar consultas, visualizar a grade semanal de ocupação. |
+| **Psicólogo(a)** | Profissional de saúde mental responsável pelas intervenções terapêuticas. | Consultar a lista de suas consultas, acessar o prontuário eletrônico e preencher a evolução clínica da sessão. |
+| **Administrador(a) da Clínica** | Responsável pela coordenação geral e gestão estratégica. | Cadastrar psicólogos, acompanhar o Dashboard de métricas e taxas de ocupação, emitir relatórios. |
 
 ---
 
 ## 3. Requisitos Funcionais (RF)
 
-> **Legenda das Prioridades em Português:**
-> * **Essencial (Obrigatório):** Função indispensável para o funcionamento básico do sistema.
-> * **Importante (Recomendado):** Função de grande valor que complementa as rotinas diárias da clínica.
-> * **Desejável (Opcional):** Recurso complementar para melhoria futura.
+### 3.1 Módulo 0: Painel de Indicadores e Grade Semanal
+* **RF00A - Dashboard de Métricas:** Exibir cards analíticos de pacientes ativos, psicólogos cadastrados, sessões do dia e taxa percentual de comparecimento.
+* **RF00B - Grade Semanal da Agenda:** Exibir grade visual de segunda a sexta-feira distribuída por horários (08h às 18h), identificando automaticamente horários livres e sessões agendadas com distinção de modalidade (Presencial/Remoto).
+
+### 3.2 Módulo 1: Gestão de Pacientes (CRUD 1)
+* **RF01 - Cadastrar Paciente:** Inclusão de paciente com Nome Completo, CPF válido, Data de Nascimento, Telefone, E-mail e Queixa Principal.
+* **RF02 - Consultar Pacientes:** Busca instantânea por Nome, número de CPF ou E-mail.
+* **RF03 - Atualizar Paciente:** Edição completa de dados cadastrais.
+* **RF04 - Inativar/Excluir Paciente:** Exclusão lógica mantendo integridade histórica.
+* **RF05 - Prontuário Eletrônico:** Visualização e impressão do histórico de atendimentos e queixas.
+
+### 3.3 Módulo 2: Gestão de Psicólogos (CRUD 2)
+* **RF06 - Cadastrar Psicólogo:** Cadastro com Nome, E-mail, Telefone, CRP (formato 00/00000) e Linha Teórica de Atuação.
+* **RF07 - Consultar Psicólogos:** Cards dinâmicos com distinção por cor da abordagem teórica (TCC, Psicanálise, Humanista, Gestalt).
+* **RF08 - Atualizar Psicólogo:** Edição de dados cadastrais e de especialidade.
+* **RF09 - Inativar Psicólogo:** Inativação lógica com bloqueio imediato de novos agendamentos.
+
+### 3.4 Módulo 3: Gestão de Sessões e Ciclo de Atendimento (CRUD 3)
+* **RF10 - Agendar Sessão:** Vínculo obrigatório de Paciente + Psicólogo + Data/Hora + Modalidade.
+* **RF11 - Validação Anti-Conflito:** Bloqueio automático caso o profissional já possua atendimento marcado em janela de 50 minutos.
+* **RF12 - Gestão do Ciclo de Vida da Sessão:** Transições de status: *Agendada* $\rightarrow$ *Confirmada* $\rightarrow$ *Em Atendimento* $\rightarrow$ *Concluída* / *Cancelada*.
+* **RF13 - Registro de Evolução:** Conclusão de sessão com preenchimento obrigatório de notas clínicas que são incorporadas automaticamente ao prontuário do paciente.
 
 ---
 
-### 3.1 Módulo 1: Gestão de Pacientes (CRUD 1)
+## 4. Regras de Negócio (RN)
 
-| ID | Requisito Funcional | Descrição Detalhada | Prioridade |
-|---|---|---|---|
-| **RF01** | Cadastrar Paciente (Criação) | Permite incluir um novo paciente informando: Nome Completo, CPF (número exclusivo), Data de Nascimento, Telefone de Contato, Correio Eletrônico e Queixa Principal. | **Essencial** |
-| **RF02** | Consultar Pacientes (Consulta/Leitura) | Exibe a lista de pacientes cadastrados na tela, com ferramenta de busca rápida por Nome ou número de CPF. | **Essencial** |
-| **RF03** | Atualizar Paciente (Edição) | Permite alterar e corrigir dados cadastrais, telefone de contato ou endereço de um paciente já registrado. | **Essencial** |
-| **RF04** | Inativar/Excluir Paciente (Exclusão) | Permite desativar ou remover o cadastro de um paciente do sistema. | **Essencial** |
-| **RF05** | Histórico de Atendimento | Permite registrar e consultar o histórico de observações e queixas do paciente. | **Importante** |
+* **RN01 - Unicidade de CPF:** Rejeita cadastro de pacientes ativos com o mesmo documento.
+* **RN02 - Unicidade de CRP:** Rejeita duplicidade de registro no Conselho Regional de Psicologia.
+* **RN03 - Janela Mínima de 50 Minutos:** Impede sobreposição de horários para o mesmo terapeuta.
+* **RN04 - Bloqueio de Horários Retroativos:** Não é permitido agendar sessões em horários anteriores ao atual.
+* **RN05 - Sigilo Ético e LGPD:** As notas de evolução clínica são de acesso confidencial e registradas com autoria profissional.
 
 ---
 
-### 3.2 Módulo 2: Gestão de Psicólogos / Profissionais (CRUD 2)
+## 5. Arquitetura Técnica e Como Executar
 
-| ID | Requisito Funcional | Descrição Detalhada | Prioridade |
-|---|---|---|---|
-| **RF06** | Cadastrar Psicólogo (Criação) | Permite cadastrar um profissional informando: Nome Completo, Número do CRP (registro profissional obrigatório), Correio Eletrônico, Telefone e Linha de Atuação Teórica (como TCC, Psicanálise, Humanista ou Gestalt-terapia). | **Essencial** |
-| **RF07** | Consultar Psicólogos (Consulta/Leitura) | Exibe a lista de todos os psicólogos cadastrados, mostrando seu registro no CRP e sua linha de atuação. | **Essencial** |
-| **RF08** | Atualizar Psicólogo (Edição) | Permite atualizar telefones, correio eletrônico e especialidades de atendimento. | **Essencial** |
-| **RF09** | Inativar/Excluir Psicólogo (Exclusão) | Desativar psicólogo do quadro de profissionais ativos, impedindo novos agendamentos. | **Essencial** |
+### 5.1 Estrutura de Diretórios
+```
+Projeto_Clinica/
+├── backend/                       # Servidor REST API (Node.js + Express + TS)
+│   ├── src/
+│   │   ├── models.ts              # Interfaces e contratos de dados
+│   │   ├── database.ts            # Camada de persistência e validação de regras de negócio
+│   │   └── server.ts              # Endpoints HTTP da API REST
+│   ├── package.json
+│   └── tsconfig.json
+├── meu-projeto-clinica/           # Aplicação Web Front-end (React + Vite + Tailwind)
+│   ├── src/
+│   │   ├── components/            # DashboardView, CalendarView, Managers e Modais
+│   │   ├── domain/                # Classes de Domínio e POO (Patient, Psychologist, etc.)
+│   │   ├── services/              # Camada de armazenamento e persistência
+│   │   └── utils/                 # Validadores (CPF, CRP) e formatadores
+│   ├── package.json
+│   └── vite.config.ts
+└── Documentacao_TG_Clinica_Psicologia.md  # Especificação completa de Engenharia de Software
+```
 
----
+### 5.2 Execução do Projeto
 
-### 3.3 Módulo 3: Gestão e Agendamento de Sessões (CRUD 3)
+1. **Executar o Front-end (Interface Moderna):**
+   ```bash
+   cd meu-projeto-clinica
+   npm run dev
+   ```
+   Acesse: `http://localhost:5173`
 
-| ID | Requisito Funcional | Descrição Detalhada | Prioridade |
-| --- | --- | --- | --- |
-| **RF10** | Agendar Sessão (Criação) | Criar agendamento vinculando Paciente + Psicólogo Responsável + Data/Hora + Modalidade (Presencial/Remoto) + Notas Prévias. | **Essencial** |
-| **RF11** | Consultar Agenda (Consulta/Leitura) | Visualizar agenda de atendimentos com filtros dinâmicos por Psicólogo, por Paciente e por Intervalo de Datas. | **Essencial** |
-| **RF12** | Reagendar / Atualizar (Edição) | Alterar data/horário da sessão, modalidade ou adicionar notas de evolução pós-atendimento. | **Essencial** |
-| **RF13** | Cancelar / Excluir (Exclusão) | Cancelar ou excluir agendamento, registrando justificativa de cancelamento (ex.: desmarcação pelo paciente ou profissional). | **Essencial** |
-| **RF14** | Gerenciar Situação da Sessão | Controlar o ciclo de vida da consulta: Agendada $\rightarrow$ Confirmada $\rightarrow$ Em Atendimento $\rightarrow$ Concluída $\rightarrow$ Cancelada / Falta. | **Importante** |
-
----
-
-### 4. Requisitos Não Funcionais (RNF) — ISO/IEC 25010 & FURPS+
-
-| ID | Categoria | Requisito Não Funcional | Critério de Aceitação |
-| --- | --- | --- | --- |
-| **RNF01** | Usabilidade | Interface Intuitiva e Modo Escuro | Interface com design limpo, contrastes acessíveis, navegação responsiva e suporte a tema escuro/claro (*Dark/Light mode*). |
-| **RNF02** | Desempenho | Tempo de Resposta | Transações de busca, listagem e persistência em tela devem responder em tempo inferior a 1 segundo. |
-| **RNF03** | Segurança & LGPD | Sigilo e Proteção de Dados | Prontuários e dados de saúde categorizados como sensíveis, exigindo sigilo ético e total conformidade com a LGPD. |
-| **RNF04** | Confiabilidade | Bloqueio de Duplicidade | O sistema deve impedir conflito de horários (dois pacientes agendados com o mesmo psicólogo no mesmo horário). |
-| **RNF05** | Arquitetura & POO | Estruturação em TypeScript | Utilização rigorosa de POO com classes abstratas, herança, polimorfismo e forte desacoplamento entre Interface de Usuário (UI) e Regras de Negócio. |
-| **RNF06** | Portabilidade | Compatibilidade Web | Funcionamento integral nos principais navegadores modernos (Google Chrome, Edge, Safari, Firefox). |
-
----
-
-### 5. Regras de Negócio (RN)
-
-* **RN01 - Unicidade de CPF:** Não é permitido registrar mais de um paciente com o mesmo número de CPF.
-* **RN02 - Unicidade e Validação de CRP:** Todo psicólogo cadastrado deve possuir registro único no Conselho Regional de Psicologia.
-* **RN03 - Bloqueio de Conflito de Horários:** O sistema deve rejeitar o agendamento de consultas sobrepostas para o mesmo psicólogo no mesmo intervalo de tempo.
-* **RN04 - Validação Cronológica:** Não são permitidos novos agendamentos para datas e horários retroativos (anteriores ao momento atual).
-* **RN05 - Integridade Relacional:** A inativação de um paciente ou profissional deve alertar e tratar adequadamente as sessões futuras agendadas.
-* **RN06 - Sigilo Ético Profissional:** O prontuário e anotações de evolução clínica são de acesso restrito ao psicólogo responsável e profissionais autorizados.
-
----
-
-### 6. Modelagem de Classes e Engenharia Orientada a Objetos
-
-A arquitetura do código foi projetada utilizando os 4 pilares fundamentais da Orientação a Objetos:
-
-1. **Abstração:** Definição da classe base abstrata `Person` contendo atributos universais (`name`, `id`) e método abstrato `getRole()`.
-2. **Herança:** As classes `Patient` (Paciente) e `Doctor/Psychologist` (Psicólogo) herdam de `Person`, estendendo seus comportamentos com atributos específicos (`cpf`, `medicalHistory`, `specialty/crp`).
-3. **Polimorfismo / Sobrescrita (*Override*):** Cada subclasse sobrescreve os métodos `getRole()` e `getInfo()` para fornecer a representação textual adequada ao seu contexto de negócio.
-4. **Composição e Associação:** A classe `Appointment` associa instâncias de `Patient` e `Doctor`, enquanto a classe `Clinic` atua como agregadora e gerenciadora central dos repositórios.
-
----
-
-### 7. Matriz de Rastreabilidade das Operações CRUD
-
-| Módulo / Entidade | Criar (*Create*) | Consultar/Listar (*Read*) | Atualizar (*Update*) | Excluir (*Delete*) |
-|---|---|---|---|---|
-| **CRUD 1: Paciente** (`Patient`) | `addPatient()` | `patients.map()` / Busca | `updatePatient()` | `deletePatient()` |
-| **CRUD 2: Psicólogo** (`Doctor`) | `addDoctor()` | `doctors.map()` / Filtro | `updateDoctor()` | `deleteDoctor()` |
-| **CRUD 3: Sessão** (`Appointment`) | `scheduleAppointment()` | `appointments.map()` | `updateAppointment()` | `cancelAppointment()` |
-
----
-
-### 8. Roteiro Estruturado para a Apresentação na Banca de TG
-
-* **Slide 1 — Introdução & Contextualização:** Apresentar o tema da Clínica de Psicologia, a motivação de modernização e a importância do sigilo e organização.
-* **Slide 2 — Engenharia de Requisitos:** Destacar a especificação dos Requisitos Funcionais divididos em 3 CRUDs, Requisitos Não Funcionais (Segurança, LGPD, Desempenho) e Regras de Negócio.
-* **Slide 3 — Arquitetura de Software e POO:** Explicar o diagrama de classes, destacando a classe abstrata `Person`, herança em `Patient` e `Doctor`, polimorfismo em `getRole()` e associação em `Appointment`.
-* **Slide 4 — Demonstração Prática (Ao Vivo):** Executar ao vivo os 3 CRUDs:
-  1. Cadastrar e Editar Paciente;
-  2. Cadastrar Psicólogo com CRP;
-  3. Agendar Consulta vinculando ambos e demonstrando filtros.
-* **Slide 5 — Conclusão & Trabalhos Futuros:** Sintetizar as metas atingidas, qualidade do código e sugerir expansões futuras (ex.: confirmação automática via WhatsApp).
+2. **Executar a API do Back-end (Opcional para integração REST):**
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
+   Acesse: `http://localhost:3001/api/health`
